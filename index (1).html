@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sankalp Sai Sonti — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #FF5A1F;
+      --orange-dim: #cc4718;
+      --bg: #0c0c0c;
+      --surface: #161616;
+      --surface2: #1e1e1e;
+      --border: #2a2a2a;
+      --text: #f0f0f0;
+      --muted: #888;
+      --radius: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(12,12,12,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: 12px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--orange-dim); transform: translateY(-1px); }
+    .btn-arrow {
+      width: 28px; height: 28px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .btn-arrow svg { fill: var(--orange); width: 14px; height: 14px; }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 60px 80px;
+      gap: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    #home::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -100px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(255,90,31,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-text { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      color: var(--orange);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero-heading {
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -2px;
+      margin-bottom: 28px;
+    }
+    .hero-heading span { color: var(--orange); }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 420px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 12px 22px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--text); }
+
+    /* photo card */
+    .hero-photo-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    .hero-photo-bg {
+      width: 420px;
+      height: 500px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #FF5A1F 0%, #8B1A00 60%, #1a0800 100%);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(255,90,31,0.2);
+    }
+    .hero-photo-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      mix-blend-mode: luminosity;
+      opacity: 0.85;
+    }
+    .hero-badge {
+      position: absolute;
+      bottom: -18px;
+      left: -18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34,197,94,0.2);
+      flex-shrink: 0;
+    }
+    .badge-text { font-size: 0.8rem; color: var(--muted); line-height: 1.3; }
+    .badge-text strong { color: var(--text); display: block; font-size: 0.875rem; }
+
+    /* stat pills */
+    .hero-stats {
+      display: flex;
+      gap: 16px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .stat-num {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--orange);
+    }
+    .stat-label { font-size: 0.75rem; color: var(--muted); }
+
+    /* ── SKILLS ── */
+    #skills {
+      padding: 100px 60px;
+      border-top: 1px solid var(--border);
+    }
+    .section-tag {
+      color: var(--orange);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 60px;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .skill-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-4px);
+    }
+    .skill-card-icon {
+      width: 48px; height: 48px;
+      background: rgba(255,90,31,0.12);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .skill-card-icon svg { width: 24px; height: 24px; fill: var(--orange); }
+    .skill-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 50px;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience {
+      padding: 100px 60px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .exp-list { display: flex; flex-direction: column; gap: 24px; }
+    .exp-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      transition: border-color 0.25s;
+    }
+    .exp-card:hover { border-color: var(--orange); }
+    .exp-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 1px;
+      padding-top: 4px;
+    }
+    .exp-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .exp-role { font-size: 1.1rem; font-weight: 700; }
+    .exp-period {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+    .exp-company {
+      color: var(--orange);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .exp-bullets li {
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding-left: 16px;
+      position: relative;
+    }
+    .exp-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+      font-size: 0.75rem;
+      top: 2px;
+    }
+
+    /* ── ACHIEVEMENTS ── */
+    #achievements {
+      padding: 100px 60px;
+      border-top: 1px solid var(--border);
+    }
+    .achieve-card {
+      background: linear-gradient(135deg, rgba(255,90,31,0.12) 0%, var(--surface) 60%);
+      border: 1px solid rgba(255,90,31,0.3);
+      border-radius: 24px;
+      padding: 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .achieve-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,90,31,0.15);
+      color: var(--orange);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 50px;
+      border: 1px solid rgba(255,90,31,0.3);
+      margin-bottom: 20px;
+    }
+    .achieve-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .achieve-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+    .achieve-points { display: flex; flex-direction: column; gap: 16px; }
+    .achieve-point {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .achieve-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: rgba(255,90,31,0.15);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .achieve-icon svg { width: 18px; height: 18px; fill: var(--orange); }
+    .achieve-point p { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+    .achieve-point strong { color: var(--text); }
+
+    /* ── EDUCATION ── */
+    #education {
+      padding: 100px 60px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .edu-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .edu-logo {
+      width: 60px; height: 60px;
+      background: var(--surface2);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+    .edu-degree { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+    .edu-school { color: var(--orange); font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+    .edu-meta {
+      color: var(--muted);
+      font-size: 0.825rem;
+      margin-bottom: 20px;
+    }
+    .edu-courses-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .course-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding: 100px 60px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .contact-inner { max-width: 640px; margin: 0 auto; }
+    .contact-inner .section-title { margin-bottom: 16px; }
+    .contact-inner p { color: var(--muted); margin-bottom: 48px; font-size: 1rem; }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 60px;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 22px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .contact-link:hover { border-color: var(--orange); transform: translateY(-2px); }
+    .contact-link svg { width: 18px; height: 18px; fill: var(--orange); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      #home {
+        grid-template-columns: 1fr;
+        padding: 100px 24px 60px;
+        text-align: center;
+      }
+      .hero-photo-wrap { justify-content: center; order: -1; }
+      .hero-photo-bg { width: 300px; height: 360px; }
+      .hero-ctas { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      #skills, #experience, #achievements, #education, #contact { padding: 70px 24px; }
+      .achieve-card { grid-template-columns: 1fr; padding: 36px 24px; gap: 32px; }
+      .exp-card { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="nav-logo">Sankalp Sonti</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+    <a href="mailto:sankusonti@gmail.com" class="btn">
+      Get in touch
+      <span class="btn-arrow">
+        <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </span>
+    </a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-text fade-up">
+      <p class="hero-eyebrow">Hey, I'm a</p>
+      <h1 class="hero-heading">
+        Computer<br/>
+        <span>Information</span><br/>
+        Systems Student
+      </h1>
+      <p class="hero-sub">
+        Building secure, scalable systems and clean web experiences.
+        Passionate about cybersecurity, networking, and full-stack development.
+      </p>
+      <div class="hero-ctas">
+        <a href="mailto:sankusonti@gmail.com" class="btn">
+          Get in touch
+          <span class="btn-arrow">
+            <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="var(--orange)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+        <a href="https://www.linkedin.com/in/sankalp-sonti" target="_blank" rel="noopener" class="btn-ghost">LinkedIn Profile</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="stat-num">3.4</span>
+          <span class="stat-label">GPA</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">#1</span>
+          <span class="stat-label">Cloudathon Winner</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">3+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-photo-wrap fade-up" style="transition-delay:0.15s">
+      <div class="hero-photo-bg">
+        <img src="img/san.jpg" alt="Sankalp Sai Sonti" />
+      </div>
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <div class="badge-text">
+          <strong>Open to opportunities</strong>
+          Cypress, TX — May 2027 grad
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-tag fade-up">What I Know</div>
+    <h2 class="section-title fade-up">Skills &amp;<br/>Technologies</h2>
+    <div class="skills-grid">
+
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/></svg>
+        </div>
+        <h3>Programming &amp; Tools</h3>
+        <div class="skill-tags">
+          <span class="tag">Java</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">HTML</span>
+          <span class="tag">Django</span>
+          <span class="tag">Linux</span>
+          <span class="tag">MS SQL</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Jira</span>
+          <span class="tag">Visio</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-up" style="transition-delay:0.1s">
+        <div class="skill-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Cybersecurity &amp; Networking</h3>
+        <div class="skill-tags">
+          <span class="tag">Nmap</span>
+          <span class="tag">Metasploit</span>
+          <span class="tag">Wireshark</span>
+          <span class="tag">Penetration Testing</span>
+          <span class="tag">Malware Testing</span>
+          <span class="tag">IDS</span>
+          <span class="tag">Firewall Design</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-up" style="transition-delay:0.2s">
+        <div class="skill-card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3>Soft Skills &amp; Methods</h3>
+        <div class="skill-tags">
+          <span class="tag">Stakeholder Communication</span>
+          <span class="tag">UX Principles</span>
+          <span class="tag">Agile / Jira</span>
+          <span class="tag">Technical Writing</span>
+          <span class="tag">Requirements Gathering</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-tag fade-up">Where I've Worked</div>
+    <h2 class="section-title fade-up">Professional<br/>Experience</h2>
+    <div class="exp-list">
+
+      <div class="exp-card fade-up">
+        <span class="exp-num">#01</span>
+        <div>
+          <div class="exp-meta">
+            <span class="exp-role">Web Developer &amp; Client Support</span>
+            <span class="exp-period">May 2025 – Aug 2025</span>
+          </div>
+          <div class="exp-company">Now I Can Swim — Houston, TX</div>
+          <ul class="exp-bullets">
+            <li>Engineered dynamic website features using Django to improve user engagement and operational efficiency.</li>
+            <li>Implemented secure registration workflows with CAPTCHA, class enrollment modules, and automated Terms &amp; Conditions acceptance.</li>
+            <li>Partnered with stakeholders to gather requirements, develop test scripts, and design onboarding documentation for end users.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card fade-up" style="transition-delay:0.1s">
+        <span class="exp-num">#02</span>
+        <div>
+          <div class="exp-meta">
+            <span class="exp-role">Team Member</span>
+            <span class="exp-period">Jun 2024 – Aug 2024</span>
+          </div>
+          <div class="exp-company">Whataburger — Houston, TX</div>
+          <ul class="exp-bullets">
+            <li>Delivered 100+ customer orders per shift with 99% accuracy, contributing to high satisfaction scores.</li>
+            <li>Maintained cleanliness and efficiency by clearing 50+ tables and restocking supplies every 30 minutes.</li>
+            <li>Coordinated with kitchen staff to streamline order fulfillment, reducing peak-hour wait times by up to 20%.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card fade-up" style="transition-delay:0.2s">
+        <span class="exp-num">#03</span>
+        <div>
+          <div class="exp-meta">
+            <span class="exp-role">Retail Operations Volunteer</span>
+            <span class="exp-period">Jun 2023 – Aug 2023</span>
+          </div>
+          <div class="exp-company">Habitat for Humanity — Houston, TX</div>
+          <ul class="exp-bullets">
+            <li>Managed inventory of 500+ items per shift, ensuring organized and accessible merchandise displays.</li>
+            <li>Assisted customers with loading heavy goods (50–100 lbs.) into vehicles, enhancing service quality.</li>
+            <li>Collaborated with 5–10 volunteers per shift to support store operations and customer engagement.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="section-tag fade-up">Competitions &amp; Leadership</div>
+    <h2 class="section-title fade-up">Award &amp;<br/>Recognition</h2>
+    <div class="achieve-card fade-up">
+      <div>
+        <div class="achieve-label">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Winner
+        </div>
+        <h3 class="achieve-title">UH Cloudathon<br/>Network Design<br/>Competition</h3>
+        <p class="achieve-sub">
+          University of Houston — Houston, TX<br/>February 2025
+        </p>
+        <a href="https://www.linkedin.com/in/sankalp-sonti" target="_blank" rel="noopener" class="btn">
+          View on LinkedIn
+          <span class="btn-arrow">
+            <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="var(--orange)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </div>
+      <div class="achieve-points">
+        <div class="achieve-point">
+          <div class="achieve-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <p><strong>Enterprise-grade network architecture</strong> designed for multi-site campuses and a centralized data center.</p>
+        </div>
+        <div class="achieve-point">
+          <div class="achieve-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <p><strong>Led security strategy</strong> integrating firewall rules, redundancy planning, and intrusion detection system (IDS) considerations.</p>
+        </div>
+        <div class="achieve-point">
+          <div class="achieve-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>
+          </div>
+          <p>Hands-on experience in <strong>network architecture, budget management</strong>, and collaborative system design.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-tag fade-up">Academic Background</div>
+    <h2 class="section-title fade-up">Education</h2>
+    <div class="edu-card fade-up">
+      <div class="edu-logo">UH</div>
+      <div>
+        <div class="edu-degree">B.S. in Computer Information Systems</div>
+        <div class="edu-school">Cullen College of Engineering, Technology Division — University of Houston</div>
+        <div class="edu-meta">Houston, TX &nbsp;·&nbsp; Expected May 2027 &nbsp;·&nbsp; GPA: 3.4</div>
+        <div class="edu-courses-label">Relevant Coursework</div>
+        <div class="course-tags">
+          <span class="tag">IS Infrastructure &amp; Networking</span>
+          <span class="tag">Web Application Development</span>
+          <span class="tag">Information Systems Applications</span>
+          <span class="tag">Calculus</span>
+          <span class="tag">Statistical Methods</span>
+          <span class="tag">UX Principles</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="section-tag fade-up">Let's Connect</div>
+      <h2 class="section-title fade-up">Get In Touch</h2>
+      <p class="fade-up">Open to internships, part-time roles, and full-time opportunities. Let's build something great together.</p>
+      <div class="contact-links fade-up">
+        <a href="mailto:sankusonti@gmail.com" class="contact-link">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          sankusonti@gmail.com
+        </a>
+        <a href="tel:8323491834" class="contact-link">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (832) 349-1834
+        </a>
+        <a href="https://www.linkedin.com/in/sankalp-sonti" target="_blank" rel="noopener" class="contact-link">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          linkedin.com/in/sankalp-sonti
+        </a>
+      </div>
+      <a href="mailto:sankusonti@gmail.com" class="btn">
+        Send me an email
+        <span class="btn-arrow">
+          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="var(--orange)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2025 Sankalp Sai Sonti</span>
+    <span>Cypress, TX · University of Houston · May 2027</span>
+  </footer>
+
+  <script>
+    // Intersection observer for fade-up animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Smooth active nav highlighting
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? '#FF5A1F' : '';
+      });
+    });
+  </script>
+</body>
+</html>
